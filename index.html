@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom After Ruin | Print fine art em edição limitada</title>
+<meta name="description" content="Bloom After Ruin: um cavaleiro ajoelhado sobre uma montanha de crânios, com rosas nascendo da armadura. Print fine art em papel de algodão, 50 cópias numeradas e assinadas.">
+<meta property="og:title" content="Bloom After Ruin">
+<meta property="og:description" content="Print fine art em edição de 50 cópias, numeradas e assinadas.">
+<meta property="og:image" content="assets/poster.jpg">
+<meta name="theme-color" content="#0D0D0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/poster.jpg">
+<style>
+  :root{
+    --ink:#0D0D0E; --warm:#120D09; --wine:#1B070A;
+    --bone:#ECE6DA; --mute:#9A948A; --dim:#4A443D;
+    --red:#D3132F; --red-deep:#990416; --gold:#D6C57A;
+    --serif:'Bodoni Moda', 'Didot', serif;
+    --sans:'Hanken Grotesk', system-ui, sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --poster-h:min(80vh, 80svh, 1100px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--ink)}
+  body{background:var(--ink);color:var(--bone);font:400 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:-9999px;top:16px;z-index:300;background:var(--bone);color:#000;padding:10px 14px;border-radius:8px}
+  .skip:focus{left:16px}
+
+  /* A3 matéria: grão e vinheta */
+  .grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;mix-blend-mode:overlay;animation:grain 1.2s steps(4) infinite;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  @keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,-2%)}}
+  .vignette{position:fixed;inset:0;z-index:89;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 58%,#000b)}
+
+  /* P8 nav em pílula */
+  .nav{position:fixed;top:16px;left:50%;translate:-50% 0;z-index:100;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 20px;border-radius:999px;
+    background:#0d0d0ea6;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 10px 30px #0007,inset 0 0 0 1px #ffffff14;white-space:nowrap}
+  .nav .brand{font:italic 500 19px/1 var(--serif);letter-spacing:-.01em;text-decoration:none;margin-right:14px}
+  .nav .links{display:flex;gap:2px}
+  .nav .links a{font-size:14px;text-decoration:none;color:#cfc8bb;padding:9px 12px;border-radius:999px;transition:background .3s,color .3s}
+  .nav .links a:hover{background:#ffffff12;color:var(--bone)}
+  .pill-cta{font:600 14px/1 var(--sans);text-decoration:none;background:var(--red);color:#fff;padding:12px 18px;border-radius:999px;margin-left:6px;transition:background .3s}
+  .pill-cta:hover{background:#e61d3a}
+  @media (max-width:720px){.nav .links{display:none}.nav{padding-left:16px}}
+
+  /* botões: A5 brilho que atravessa */
+  .btn{position:relative;display:inline-flex;align-items:center;gap:10px;overflow:hidden;isolation:isolate;font:600 15px/1 var(--sans);text-decoration:none;padding:16px 22px;border-radius:999px;background:var(--bone);color:#140b08}
+  .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,#ffffffd0 50%,transparent 65%);translate:-120% 0;transition:translate .9s var(--ease)}
+  .btn:hover::before{translate:120% 0}
+  .btn.red{background:var(--red);color:#fff}
+  .btn.red::before{background:linear-gradient(105deg,transparent 35%,#ff8a99aa 50%,transparent 65%)}
+  .btn .arrow{transition:translate .4s var(--ease)}
+  .btn:hover .arrow{translate:4px 0}
+
+  /* HERÓI: a obra em ruína, a cor volta pelas rosas */
+  .hero{position:relative}
+  .stage{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+  .backdrop{position:absolute;inset:-8%;z-index:-3;background:url(assets/backdrop.jpg) center/cover;filter:grayscale(1) brightness(.5)}
+  .beam{position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(46% 60% at 50% -8%,#d6c57a40,transparent 70%),radial-gradient(110% 85% at 50% 50%,transparent 40%,#000d)}
+  .stage::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,40%),#d6c57a14,transparent 65%)}
+  .giant{position:absolute;inset:0;z-index:-1;display:grid;place-items:center;pointer-events:none;user-select:none}
+  .giant span{display:block;font:italic 400 clamp(8rem,30vw,31rem)/.8 var(--serif);letter-spacing:-.045em;color:#3A3836;padding-right:.08em}
+  .poster-wrap{position:relative}
+  .poster{position:relative;height:var(--poster-h);aspect-ratio:736/909;overflow:hidden;border-radius:3px;box-shadow:0 50px 100px #000d,0 0 0 1px #ffffff12}
+  .poster img,.poster canvas{position:absolute;inset:0;width:100%;height:100%}
+  .poster canvas{display:none}
+  .poster.ready canvas{display:block}
+  .js .poster:not(.ready) img{filter:grayscale(1)}
+  .hero-copy{position:absolute;left:clamp(24px,4vw,64px);bottom:clamp(28px,7vh,72px);width:min(430px,calc(50vw - var(--poster-h)*.405 - 4vw - 40px))}
+  .hero-copy h1{font:600 clamp(2rem,2.7vw,2.9rem)/1.04 var(--sans);letter-spacing:-.03em;text-wrap:balance}
+  .hero-copy .lead{margin-top:16px;color:#c9c2b5;max-width:36ch}
+  .hero-copy .btn{margin-top:26px}
+  .verses{position:absolute;right:clamp(24px,4vw,64px);bottom:clamp(28px,7vh,72px);width:min(420px,calc(50vw - var(--poster-h)*.405 - 4vw - 40px));list-style:none;display:grid;gap:22px;text-align:right}
+  .verses li{font:italic 400 clamp(1.25rem,1.7vw,1.7rem)/1.22 var(--serif);letter-spacing:-.01em;color:var(--bone)}
+  .js .verses li{opacity:.22}
+
+  @media (max-width:1099px){
+    .stage{height:auto;min-height:0;display:block;padding:104px 20px 64px}
+    .giant{place-items:start center;padding-top:150px}
+    .giant span{font-size:42vw}
+    .poster-wrap{display:flex;justify-content:center}
+    .poster{height:auto;width:min(84vw,560px)}
+    .hero-copy,.verses{position:static;width:auto;max-width:560px;margin:40px auto 0}
+    .verses{text-align:left;gap:14px}
+  }
+
+  /* capítulos */
+  section{position:relative}
+  .sec-t{font:400 clamp(3.4rem,8.4vw,9rem)/1 var(--serif);letter-spacing:-.035em}
+  .sec-t .l2{display:block;padding-left:12vw}
+  .wrap{width:min(1320px,100% - 48px);margin-inline:auto}
+
+  .obra{padding:22vh 0 18vh}
+  .manifesto{margin-top:8vh;font:400 clamp(1.9rem,3.9vw,4.1rem)/1.12 var(--serif);letter-spacing:-.025em}
+  .manifesto .ln{display:block}
+  @media (min-width:900px){.manifesto .ln{white-space:nowrap}}
+  .manifesto .ln:nth-child(2){padding-left:14vw}
+  .manifesto .ln:nth-child(3){padding-left:5vw}
+  .manifesto .ln:nth-child(4){padding-left:20vw}
+  .manifesto .ln:nth-child(5){padding-left:9vw}
+  .manifesto em{font-style:italic;color:var(--red)}
+  .obra .note{margin:7vh 0 0 9vw;max-width:46ch;color:var(--mute)}
+  @media (max-width:720px){.manifesto .ln{padding-left:0!important}.obra .note{margin-left:0}}
+
+  .perto{padding:12vh 0 20vh}
+  .perto .intro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
+  .perto .intro p{max-width:38ch;color:var(--mute)}
+  .crops{margin-top:10vh;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:8vh}
+  .crop:nth-child(1){grid-column:1 / 6}
+  .crop:nth-child(2){grid-column:8 / 12;margin-top:22vh}
+  .crop:nth-child(3){grid-column:4 / 8}
+  .frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:3px;background:#1a1410}
+  .frame img{position:absolute;max-width:none;height:auto;transition:scale 1.2s var(--ease);transform-origin:50% 50%}
+  .crop:hover .frame img{scale:1.06}
+  .crop figcaption{margin-top:16px;max-width:34ch;color:var(--mute);font-size:15px}
+  .crop figcaption b{display:block;color:var(--bone);font-weight:600}
+  @media (max-width:720px){.crop:nth-child(n){grid-column:1 / -1;margin-top:0}.crop:nth-child(2){margin-left:18%}.crop:nth-child(3){margin-right:18%}}
+
+  .edicao{padding:16vh 0 20vh}
+  .ed-grid{margin-top:9vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+  .wall{position:relative;aspect-ratio:5/6;max-height:78vh;width:100%;border-radius:4px;overflow:hidden;background:radial-gradient(70% 55% at 50% 22%,#3b1619,#1c0b0c 72%)}
+  .wall .spot{position:absolute;left:50%;top:0;width:70%;height:70%;translate:-50% 0;background:radial-gradient(50% 60% at 50% 0%,#d6c57a26,transparent 70%)}
+  .wall .print{position:absolute;left:50%;bottom:23%;height:66%;aspect-ratio:736/909;translate:-50% 0;transform:scale(var(--s,.75));transform-origin:50% 100%;transition:transform .8s var(--ease);box-shadow:0 22px 44px #000b}
+  .wall .print img{width:100%;height:100%;object-fit:cover}
+  .wall .sideboard{position:absolute;left:10%;right:10%;bottom:0;height:19%;background:linear-gradient(#2c1713,#120808);box-shadow:inset 0 2px 0 #4a2a22}
+  .wall .tag{position:absolute;left:20px;top:18px;font-size:14px;color:#d8cfc2}
+  .formats{display:grid;gap:10px}
+  .format{display:flex;justify-content:space-between;align-items:baseline;width:100%;text-align:left;cursor:pointer;font:inherit;color:var(--bone);background:#ffffff0a;border:0;border-radius:14px;padding:18px 20px;transition:background .3s}
+  .format:hover{background:#ffffff14}
+  .format[aria-checked="true"]{background:var(--bone);color:#160b09}
+  .format .size{font:400 clamp(1.4rem,2vw,1.9rem)/1 var(--serif);letter-spacing:-.02em}
+  .format .price{font-weight:600}
+  .specs{margin-top:34px;display:grid;grid-template-columns:auto 1fr;gap:12px 24px}
+  .specs dt{color:var(--mute)}
+  .reserve{margin-top:34px}
+  .fine{margin-top:14px;font-size:14px;color:var(--mute);max-width:44ch}
+  @media (max-width:900px){.ed-grid{grid-template-columns:1fr}.wall{max-width:520px}}
+
+  /* A10 wordmark gigante cortado no rodapé */
+  .foot{padding-top:14vh;overflow:hidden}
+  .foot-row{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;color:var(--mute);font-size:15px}
+  .foot-row a{text-decoration:none}
+  .foot-row a:hover{color:var(--bone)}
+  .wordmark{margin-top:6vh;height:clamp(110px,22vw,360px);overflow:hidden;display:flex;justify-content:center}
+  .wordmark span{font:italic 400 34vw/.78 var(--serif);letter-spacing:-.05em;padding-right:.06em;
+    background:linear-gradient(180deg,#ff3b55 0%,var(--red) 40%,var(--red-deep) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  @media (prefers-reduced-motion:reduce){
+    .grain{display:none}
+    .js .verses li{opacity:1}
+    .wall .print,.frame img,.btn::before{transition:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Principal">
+  <a class="brand" href="#topo">Bloom After Ruin</a>
+  <div class="links"><a href="#obra">A obra</a><a href="#perto">De perto</a><a href="#edicao">Edição</a></div>
+  <a class="pill-cta" href="#edicao">Reservar</a>
+</nav>
+
+<main id="conteudo">
+  <section class="hero" id="topo" aria-label="Bloom After Ruin">
+    <div class="stage">
+      <div class="backdrop" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"></div>
+      <p class="giant" aria-hidden="true"><span data-depth="0.5">Bloom</span></p>
+
+      <div class="poster-wrap" data-depth="1">
+        <div class="poster">
+          <img src="assets/poster.jpg" width="1472" height="1818" alt="Cavaleiro de armadura ajoelhado sobre uma montanha de crânios, sob a luz de uma cúpula, com rosas vermelhas nascendo da armadura e a palavra Bloom em vermelho atrás dele." fetchpriority="high">
+          <canvas aria-hidden="true"></canvas>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h1>Bloom After Ruin. Print fine art em edição de 50.</h1>
+        <p class="lead">Papel de algodão, numerado e assinado à mão. Role a página: a cor volta pelas rosas.</p>
+        <a class="btn" href="#edicao" data-mag>Ver formatos <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+
+      <ul class="verses" aria-label="Versos da obra">
+        <li>A vida insiste onde tudo se perdeu.</li>
+        <li>A esperança brota do chão partido.</li>
+        <li>A força floresce depois da queda mais funda.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="obra" id="obra" aria-labelledby="obra-t" data-bg="#120D09">
+    <div class="wrap">
+      <h2 class="sec-t" id="obra-t">A obra.</h2>
+      <p class="manifesto">
+        <span class="ln">Sobre uma montanha de crânios,</span>
+        <span class="ln">um cavaleiro se ajoelha em silêncio.</span>
+        <span class="ln"><em>Rosas</em> brotam da armadura antiga.</span>
+        <span class="ln">Mesmo à sombra da morte,</span>
+        <span class="ln">a <em>beleza</em> ousa durar.</span>
+      </p>
+      <p class="note">Toda a cena é escura e fria, menos o que está vivo. Por isso o vermelho não é decoração: é o assunto do quadro.</p>
+    </div>
+  </section>
+
+  <section class="perto" id="perto" aria-labelledby="perto-t" data-bg="#120D09">
+    <div class="wrap">
+      <div class="intro">
+        <h2 class="sec-t" id="perto-t">De perto.</h2>
+        <p>Na parede, o quadro tem detalhes que a tela do celular esconde. Três deles:</p>
+      </div>
+      <div class="crops">
+        <figure class="crop" data-speed="0.6">
+          <div class="frame"><img src="assets/poster.jpg" alt="Detalhe do elmo do cavaleiro coberto de rosas vermelhas" loading="lazy" style="width:333.3%;left:-123.3%;top:-68.5%"></div>
+          <figcaption><b>O elmo.</b> As rosas nascem onde o aço se partiu.</figcaption>
+        </figure>
+        <figure class="crop" data-speed="1.4">
+          <div class="frame"><img src="assets/poster.jpg" alt="Detalhe da letra B vermelha com rosas presas, diante de um arco de pedra" loading="lazy" style="width:384.6%;left:0%;top:-75.4%"></div>
+          <figcaption><b>A palavra.</b> O vermelho atrás dele não é sangue: são as letras de Bloom.</figcaption>
+        </figure>
+        <figure class="crop" data-speed="0.9">
+          <div class="frame"><img src="assets/poster.jpg" alt="Detalhe de uma rosa vermelha entre os crânios" loading="lazy" style="width:384.6%;left:-180.8%;top:-216%"></div>
+          <figcaption><b>O chão.</b> Uma rosa sozinha entre os crânios.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="edicao" id="edicao" aria-labelledby="ed-t" data-bg="#1B070A">
+    <div class="wrap">
+      <h2 class="sec-t" id="ed-t">Cinquenta cópias.<span class="l2">Cada uma numerada.</span></h2>
+      <div class="ed-grid">
+        <div class="wall" aria-hidden="true">
+          <div class="spot"></div>
+          <div class="print" style="--s:.75"><img src="assets/poster.jpg" alt="" loading="lazy"></div>
+          <div class="sideboard"></div>
+          <p class="tag" data-tag>Na parede: 75 cm de altura</p>
+        </div>
+        <div class="ed-info">
+          <div class="formats" role="radiogroup" aria-label="Formato do print">
+            <button class="format" role="radio" aria-checked="false" tabindex="-1" data-w="40" data-h="50" data-price="420"><span class="size">40 × 50 cm</span><span class="price">R$ 420</span></button>
+            <button class="format" role="radio" aria-checked="true" tabindex="0" data-w="60" data-h="75" data-price="780"><span class="size">60 × 75 cm</span><span class="price">R$ 780</span></button>
+            <button class="format" role="radio" aria-checked="false" tabindex="-1" data-w="80" data-h="100" data-price="1.290"><span class="size">80 × 100 cm</span><span class="price">R$ 1.290</span></button>
+          </div>
+          <dl class="specs">
+            <dt>Papel</dt><dd>Hahnemühle Photo Rag 308 g, 100% algodão</dd>
+            <dt>Impressão</dt><dd>Tinta pigmentada de longa duração</dd>
+            <dt>Tiragem</dt><dd>50 cópias por formato, numeradas, assinadas e com certificado</dd>
+            <dt>Envio</dt><dd>Em tubo rígido para todo o Brasil, de 7 a 12 dias úteis</dd>
+          </dl>
+          <a class="btn red reserve" data-reserve data-mag href="https://wa.me/?text=Ol%C3%A1!%20Quero%20reservar%20uma%20c%C3%B3pia%20de%20Bloom%20After%20Ruin%20no%20formato%2060%20%C3%97%2075%20cm%20(R%24%20780)." target="_blank" rel="noopener">Reservar 60 × 75 cm <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <p class="fine">A reserva é feita pelo WhatsApp: você recebe o número da sua cópia antes de pagar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-bg="#0A0606">
+  <div class="wrap foot-row">
+    <p>Bloom After Ruin. Print fine art em edição limitada.</p>
+    <a href="#topo">Voltar ao topo</a>
+  </div>
+  <p class="wordmark" aria-hidden="true"><span>Bloom</span></p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script defer>
+document.documentElement.classList.add('js');
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('DOMContentLoaded', () => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const hasGsap = !!(window.gsap && window.ScrollTrigger);
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+  if (!location.hash) scrollTo(0, 0);
+
+  /* ---------- Edição: formato escolhido muda o quadro na parede e o link de reserva ---------- */
+  const formats = [...document.querySelectorAll('.format')];
+  const print = document.querySelector('.wall .print');
+  const tag = document.querySelector('[data-tag]');
+  const reserve = document.querySelector('[data-reserve]');
+  function select(btn, focus) {
+    formats.forEach((b) => { const on = b === btn; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
+    const { w, h, price } = btn.dataset;
+    print.style.setProperty('--s', String(+h / 100));
+    tag.textContent = `Na parede: ${h} cm de altura`;
+    reserve.firstChild.textContent = `Reservar ${w} × ${h} cm `;
+    reserve.href = 'https://wa.me/?text=' + encodeURIComponent(`Olá! Quero reservar uma cópia de Bloom After Ruin no formato ${w} × ${h} cm (R$ ${price}).`);
+    if (focus) btn.focus();
+  }
+  formats.forEach((b, i) => {
+    b.addEventListener('click', () => select(b));
+    b.addEventListener('keydown', (e) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      select(formats[(i + step + formats.length) % formats.length], true);
+    });
+  });
+
+  /* ---------- Herói: a obra em ruína, a cor volta a partir das rosas ---------- */
+  const poster = document.querySelector('.poster');
+  const canvas = poster.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const mask = document.createElement('canvas');
+  const mctx = mask.getContext('2d');
+  const giant = document.querySelector('.giant span');
+  const backdrop = document.querySelector('.backdrop');
+  const verses = [...document.querySelectorAll('.verses li')];
+  // rosas medidas na arte (fração da largura e da altura); o elmo floresce primeiro
+  const ROSES = [[.44,.325],[.47,.35],[.435,.34],[.6,.33],[.49,.31],[.38,.275],[.705,.285],[.34,.396],[.727,.462],[.842,.451],
+    [.135,.275],[.1,.265],[.965,.26],[.975,.33],[.945,.285],[.027,.468],[.61,.536],[.768,.536],[.4,.528],[.177,.627]];
+  const HELM = [.47, .33];
+  const seeds = ROSES.map(([x, y], i) => ({
+    x, y,
+    delay: .02 + Math.hypot(x - HELM[0], (y - HELM[1]) * 1.2) * .9,
+    petals: [0, 1, 2].map((k) => ({ a: i * 2.1 + k * 2.09, o: .18 + (i * 7 + k * 3) % 5 * .03 })),
+  }));
+  const ease = (t) => t * t * (3 - 2 * t);
+  const lerp = (a, b, t) => Math.round(a + (b - a) * t);
+  const GRAY = [58, 56, 54], RED = [211, 19, 47];
+  const state = { p: 0 };
+  let ruin, color, W = 0, H = 0;
+
+  function size() {
+    const r = poster.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = canvas.width = mask.width = Math.round(r.width * dpr);
+    H = canvas.height = mask.height = Math.round(r.height * dpr);
+  }
+  function draw(p) {
+    if (!ruin || !W) return;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(ruin, 0, 0, W, H);
+    if (p <= 0) return;
+    mctx.globalCompositeOperation = 'source-over';
+    mctx.clearRect(0, 0, W, H);
+    const R = Math.hypot(W, H) * .34;
+    for (const s of seeds) {
+      const e = ease(clamp((p - s.delay) / .55));
+      if (!e) continue;
+      for (const pt of s.petals) {
+        const r = R * e * (1 - pt.o * .6);
+        const cx = s.x * W + Math.cos(pt.a) * r * pt.o, cy = s.y * H + Math.sin(pt.a) * r * pt.o;
+        const g = mctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, '#000'); g.addColorStop(.62, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        mctx.fillStyle = g;
+        mctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+      }
+    }
+    if (p > .8) { mctx.globalAlpha = clamp((p - .8) / .18); mctx.fillStyle = '#000'; mctx.fillRect(0, 0, W, H); mctx.globalAlpha = 1; }
+    mctx.globalCompositeOperation = 'source-in';
+    mctx.drawImage(color, 0, 0, W, H);
+    ctx.drawImage(mask, 0, 0);
+  }
+  function render() {
+    const p = state.p;
+    draw(p);
+    const t = clamp(p * 1.25);
+    giant.style.color = `rgb(${lerp(GRAY[0], RED[0], t)},${lerp(GRAY[1], RED[1], t)},${lerp(GRAY[2], RED[2], t)})`;
+    backdrop.style.filter = `grayscale(${1 - p}) brightness(${.5 + p * .12})`;
+    verses.forEach((v, i) => { v.style.opacity = String(.22 + .78 * clamp((p - .1 - i * .27) / .18)); });
+  }
+  const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  Promise.all([load('assets/poster-ruin.jpg'), load('assets/poster.jpg')]).then(([a, b]) => {
+    ruin = a; color = b;
+    size();
+    if (reduce || !hasGsap) state.p = 1;
+    render();
+    poster.classList.add('ready');
+    if (hasGsap) ScrollTrigger.refresh();
+  }).catch(() => { document.documentElement.classList.remove('js'); });
+  addEventListener('resize', () => { if (!ruin) return; size(); render(); });
+
+  if (!hasGsap) { document.documentElement.classList.remove('js'); return; }
+  if (reduce) { verses.forEach((v) => { v.style.opacity = '1'; }); return; }
+
+  /* Lenis ligado ao ticker do GSAP */
+  if (window.Lenis) {
+    const lenis = window.__lenis = new Lenis({ lerp: .1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: a.getAttribute('href') === '#topo' ? 0 : -20, duration: 1.4 });
+    }));
+  }
+
+  /* A1 entrada: a luz da cúpula desce e revela a obra */
+  gsap.timeline({ defaults: { ease: 'expo.out' } })
+    .from('.nav', { y: -24, autoAlpha: 0, duration: 1 }, .9)
+    .fromTo('.poster', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.6, ease: 'expo.inOut' }, 0)
+    .from('.poster img, .poster canvas', { scale: 1.14, duration: 2.2 }, .1)
+    .from('.giant', { autoAlpha: 0, y: 50, duration: 1.8 }, .35)
+    .from('.hero-copy > *', { y: 22, autoAlpha: 0, duration: 1, stagger: .08 }, .8)
+    .from('.verses', { autoAlpha: 0, y: 16, duration: 1 }, 1.05);
+
+  /* Momento de assinatura: o scroll faz a cor voltar (1 peça pinada só, no desktop) */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 1100px)', () => {
+    gsap.to(state, { p: 1, ease: 'none', onUpdate: render,
+      scrollTrigger: { trigger: '.stage', start: 'top top', end: '+=170%', pin: true, scrub: .6 } });
+    return () => { state.p = 0; render(); };
+  });
+  mm.add('(max-width: 1099px)', () => {
+    gsap.to(state, { p: 1, ease: 'none', onUpdate: render,
+      scrollTrigger: { trigger: '.poster', start: 'top 12%', end: 'bottom 35%', scrub: .6 } });
+    return () => { state.p = 0; render(); };
+  });
+
+  /* A2 profundidade e luz no mouse */
+  const stage = document.querySelector('.stage');
+  if (fine) {
+    const layers = [...stage.querySelectorAll('[data-depth]')].map((el) => ({
+      d: +el.dataset.depth, x: gsap.quickTo(el, 'x', { duration: 1 }), y: gsap.quickTo(el, 'y', { duration: 1 }) }));
+    stage.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
+      stage.style.setProperty('--mx', (nx + .5) * 100 + '%');
+      stage.style.setProperty('--my', (ny + .5) * 100 + '%');
+      layers.forEach((l) => { l.x(nx * -26 * l.d); l.y(ny * -16 * l.d); });
+    });
+    /* A5 botão magnético */
+    document.querySelectorAll('[data-mag]').forEach((b) => {
+      const x = gsap.quickTo(b, 'x', { duration: .4 }), y = gsap.quickTo(b, 'y', { duration: .4 });
+      b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .22); y((e.clientY - r.top - r.height / 2) * .3); });
+      b.addEventListener('pointerleave', () => { x(0); y(0); });
+    });
+  }
+
+  /* P6 a cor muda por capítulo: ruína fria, obra quente, edição em vinho */
+  const base = getComputedStyle(document.body).backgroundColor;
+  document.querySelectorAll('[data-bg]').forEach((sec, i, all) => {
+    const prev = i ? all[i - 1].dataset.bg : base;
+    ScrollTrigger.create({ trigger: sec, start: 'top 60%',
+      onEnter: () => gsap.to(document.body, { backgroundColor: sec.dataset.bg, duration: .9, ease: 'power2.out' }),
+      onLeaveBack: () => gsap.to(document.body, { backgroundColor: prev, duration: .9, ease: 'power2.out' }) });
+  });
+
+  /* A9 manifesto em 2 tons: cada palavra acende com o scroll */
+  const words = [];
+  document.querySelectorAll('.manifesto .ln').forEach((ln) => {
+    [...ln.childNodes].forEach((node) => {
+      if (node.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part.trim()) { frag.append(part); return; }
+          const s = document.createElement('span'); s.textContent = part; s.className = 'w'; frag.append(s); words.push(s);
+        });
+        node.replaceWith(frag);
+      } else { words.push(node); }
+    });
+  });
+  words.forEach((w) => { w.dataset.to = w.tagName === 'EM' ? '#D3132F' : '#ECE6DA'; });
+  gsap.fromTo(words, { color: '#3d3833' }, { color: (i, el) => el.dataset.to, ease: 'none', stagger: .1,
+    scrollTrigger: { trigger: '.manifesto', start: 'top 78%', end: 'bottom 45%', scrub: true } });
+
+  /* títulos escalonados entram linha a linha */
+  gsap.utils.toArray('.sec-t').forEach((t) => gsap.from(t, { y: 60, autoAlpha: 0, duration: 1.2, ease: 'expo.out',
+    scrollTrigger: { trigger: t, start: 'top 85%' } }));
+
+  /* detalhes em colagem com profundidade */
+  gsap.utils.toArray('[data-speed]').forEach((el) => gsap.to(el, { yPercent: -12 * (+el.dataset.speed), ease: 'none',
+    scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }));
+
+  /* A10 wordmark sobe do corte */
+  gsap.from('.wordmark span', { yPercent: 45, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+});
+</script>
+</body>
+</html>
